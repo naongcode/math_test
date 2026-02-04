@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>수학 개념확인 테스트 - 학생</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="top-header">
+            <a href="index.html" class="home-link">수학 개념확인</a>
+        </header>
+
+        <!-- 과목 선택 화면 -->
+        <div id="subject-screen" class="screen">
+            <div class="chapter-select-box">
+                <h3>과목 선택</h3>
+                <div id="subject-list">
+                    <div class="subject-item" data-subject="common1">
+                        <span class="subject-name">공통수학1</span>
+                        <span class="subject-info">
+                            <span class="subject-progress" id="progress-common1">0%</span>
+                        </span>
+                    </div>
+                    <div class="subject-item" data-subject="common2">
+                        <span class="subject-name">공통수학2</span>
+                        <span class="subject-info">
+                            <span class="subject-progress" id="progress-common2">0%</span>
+                        </span>
+                    </div>
+                    <div class="subject-item" data-subject="algebra">
+                        <span class="subject-name">대수</span>
+                        <span class="subject-info">
+                            <span class="subject-progress" id="progress-algebra">0%</span>
+                        </span>
+                    </div>
+                    <div class="subject-item" data-subject="calculus">
+                        <span class="subject-name">미적분</span>
+                        <span class="subject-info">
+                            <span class="subject-progress" id="progress-calculus">0%</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 단원 선택 화면 -->
+        <div id="chapter-screen" class="screen hidden">
+            <div class="chapter-select-box">
+                <div class="screen-header">
+                    <button id="back-to-subject" class="back-link">← 과목</button>
+                    <h3>단원 선택</h3>
+                </div>
+                <div id="chapter-list">
+                    <!-- 동적으로 생성됨 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 테스트 화면 -->
+        <div id="test-screen" class="screen hidden">
+            <div class="sticky-header">
+                <button id="home-btn" class="btn-home">← 단원</button>
+                <div class="progress-info">
+                    진행: <span id="answered-count">0</span> / <span id="total-questions">10</span>
+                </div>
+                <button id="submit-btn" class="btn-submit">제출하기</button>
+            </div>
+
+            <div id="questions-container">
+                <!-- 단원별 문제가 여기에 동적으로 삽입됨 -->
+            </div>
+        </div>
+
+        <!-- 결과 화면 -->
+        <div id="result-screen" class="screen hidden">
+            <h2>테스트 결과</h2>
+            <div class="score-box">
+                <span id="score">0</span> / <span id="total-score">10</span>
+            </div>
+            <div id="result-detail">
+                <!-- 오답 해설이 여기에 표시됨 -->
+            </div>
+            <button id="retry-btn" class="btn-primary">다시 풀기</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script src="questions.js"></script>
+    <script src="student.js"></script>
+</body>
+</html>
